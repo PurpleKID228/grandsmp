@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrandSMP — Мирный сервер Minecraft</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0713;
+            --card: #150e24;
+            --card-hover: #1e1433;
+            --primary: #a855f7;
+            --accent: #e879f9;
+            --text: #f3e8ff;
+            --muted: #9ca3af;
+            --glow: rgba(168, 85, 247, 0.35);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            background-image: radial-gradient(circle at 50% 0%, #2a124d 0%, var(--bg) 65%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 7, 19, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+        .ip-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card);
+            border: 2px solid var(--primary);
+            padding: 14px 26px;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 25px var(--glow);
+            transition: 0.25s;
+        }
+        .ip-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(232, 121, 249, 0.5);
+        }
+        .ip-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .copy-btn {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            transition: 0.25s;
+        }
+        .card:hover {
+            background: var(--card-hover);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 14px;
+        }
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .donate-banner {
+            background: linear-gradient(135deg, #241042 0%, #150e24 100%);
+            border: 1px solid var(--primary);
+            border-radius: 24px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+        }
+        .donate-banner h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .donate-banner p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        .btn-main {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 14px 32px;
+            border-radius: 14px;
+            transition: 0.25s;
+        }
+        .btn-main:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(168, 85, 247, 0.15);
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 40px;
+        }
+        @media (max-width: 600px) {
+            nav { display: none; }
+            .ip-box { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GRANDSMP</div>
+        <nav>
+            <a href="#features">О сервере</a>
+            <a href="#donate">Привилегии</a>
+            <a href="#social">Сообщество</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge">🔮 Аметистовый сезон открыт • Без грифа</div>
+        <h1>Твой уютный мир на <span>GrandSMP</span></h1>
+        <p>Спокойное выживание с продуманной экономикой, аукционом, уникальными привилегиями и честной игрой без разрушения построек.</p>
+        
+        <div class="ip-box" onclick="copyIP()">
+            <span class="ip-text" id="server-ip">grandsmp.aternos.me</span>
+            <span class="copy-btn" id="copy-label">Скопировать IP</span>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Защита от грифа</h3>
+                <p>Твои постройки и ресурсы в безопасности. У нас запрещён гриф и действуют строгие правила честной игры.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💎</div>
+                <h3>Живая экономика</h3>
+                <p>Зарабатывай монеты за работу и активность, торгуй с другими игроками на удобном аукционе /ah.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🐱</div>
+                <h3>Кот в мешке и бонусы</h3>
+                <p>Испытай удачу в таинственных наборах, получай ежедневные награды и открывай уникальные возможности.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="donate">
+        <div class="donate-banner">
+            <h2>💜 Привилегии GrandSMP</h2>
+            <p>Поддержи развитие проекта и получи доступ к крутым командам, косметике и бонусам прямо в игре через меню <b>/donate</b> или в нашем Discord.</p>
+            <a href="#social" class="btn-main">Перейти в Discord сервера</a>
+        </div>
+    </section>
+
+    <footer id="social">
+        <p>© 2026 GrandSMP. Все права защищены. Сервер не связан с Mojang AB.</p>
+    </footer>
+
+    <script>
+        function copyIP() {
+            const ip = document.getElementById('server-ip').innerText;
+            navigator.clipboard.writeText(ip).then(() => {
+                const label = document.getElementById('copy-label');
+                label.innerText = 'Скопировано! ✓';
+                setTimeout(() => {
+                    label.innerText = 'Скопировать IP';
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
